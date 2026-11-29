@@ -16862,30 +16862,39 @@
               "    MIN('Calendar'[First Day Of Week FIN])",
               "VAR TDate =",
               "    MAX('Calendar'[Last Day Of Week FIN])",
+              "",
+              "VAR DateFilter =",
+              "    FILTER(",
+              "        'Calendar',",
+              "        CONVERT('Calendar'[IS OFF], INTEGER) <> 1",
+              "            && 'Calendar'[Date] >= FDate",
+              "            && 'Calendar'[Date] <= TDate",
+              "    )",
+              "",
               "VAR ResultELT =",
               "    CALCULATE(",
               "        DISTINCTCOUNT('ASA Sales Allocation'[Student Key]),",
-              "        FILTER(",
-              "            'Calendar',",
-              "            CONVERT('Calendar'[IS OFF], INTEGER) <> 1",
-              "&& 'Calendar'[Date] >= FDate",
-              "&& 'Calendar'[Date] <= TDate",
-              "        ),",
+              "        DateFilter,",
               "        KEEPFILTERS('Course'[ELT Type] = \"ELT\")",
               "    )",
+              "",
               "VAR ResultTPR =",
               "    CALCULATE(",
               "        DISTINCTCOUNT('ASA Sales Allocation'[Student Key]),",
-              "        FILTER(",
-              "            'Calendar',",
-              "            CONVERT('Calendar'[IS OFF], INTEGER) <> 1",
-              "&& 'Calendar'[Date] >= FDate",
-              "&& 'Calendar'[Date] <= TDate",
-              "        ),",
+              "        DateFilter,",
               "        KEEPFILTERS('Course'[ELT Type] = \"TPR\")",
               "    )",
+              "",
+              "VAR ResultECA =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT('ASA Sales Allocation'[Student Key]),",
+              "        DateFilter,",
+              "        KEEPFILTERS('Course'[ELT Type] = \"ECA\"),",
+              "        KEEPFILTERS('Course'[Course Type Code] = \"EVENT\")",
+              "    )",
+              "",
               "RETURN",
-              "    ResultELT + ResultTPR"
+              "    ResultELT + ResultTPR + ResultECA"
             ],
             "formatString": "\"\"#,0;(\"\"#,0);\"\"#,0",
             "annotations": [
@@ -31573,6 +31582,35 @@
         ]
       },
       {
+        "name": "AdjustValue",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "IsAdjusted",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[IsAdjusted]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CalculatedTable 1",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE(",
+                "    \"IsAdjusted\", INTEGER,",
+                "    {",
+                "        {0},{1}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
         "name": "Teacher Substitution Request",
         "columns": [
           {
@@ -36953,35 +36991,6 @@
             "name": "% Actual Expensive (Monthly)",
             "expression": " DIVIDE([# of PO Gross Amount], [# of Monthly Sourcing Budget (Active Student)],0)",
             "formatString": "0.00%;-0.00%;0.00%"
-          }
-        ]
-      },
-      {
-        "name": "AdjustValue",
-        "columns": [
-          {
-            "type": "calculatedTableColumn",
-            "name": "IsAdjusted",
-            "dataType": "int64",
-            "isNameInferred": true,
-            "isDataTypeInferred": true,
-            "sourceColumn": "[IsAdjusted]"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "CalculatedTable 1",
-            "source": {
-              "type": "calculated",
-              "expression": [
-                "DATATABLE(",
-                "    \"IsAdjusted\", INTEGER,",
-                "    {",
-                "        {0},{1}",
-                "    }",
-                ")"
-              ]
-            }
           }
         ]
       }
@@ -50055,6 +50064,14 @@
             ]
           },
           {
+            "name": "AdjustValue",
+            "columns": [
+              {
+                "name": "IsAdjusted"
+              }
+            ]
+          },
+          {
             "name": "Teacher Substitution Request",
             "columns": [
               {
@@ -52080,14 +52097,6 @@
               },
               {
                 "name": "% Actual Expensive (Monthly)"
-              }
-            ]
-          },
-          {
-            "name": "AdjustValue",
-            "columns": [
-              {
-                "name": "IsAdjusted"
               }
             ]
           },
