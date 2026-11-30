@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Mon, 30 Nov 2026 11:08:13 GMT"
+          "Expires": "Mon, 30 Nov 2026 12:15:28 GMT"
         }
       }
     ],
