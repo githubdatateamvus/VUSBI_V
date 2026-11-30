@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Fri, 13 Nov 2026 05:13:49 GMT"
+          "Expires": "Mon, 30 Nov 2026 11:22:24 GMT"
         }
       }
     ],
@@ -31582,35 +31582,6 @@
         ]
       },
       {
-        "name": "AdjustValue",
-        "columns": [
-          {
-            "type": "calculatedTableColumn",
-            "name": "IsAdjusted",
-            "dataType": "int64",
-            "isNameInferred": true,
-            "isDataTypeInferred": true,
-            "sourceColumn": "[IsAdjusted]"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "CalculatedTable 1",
-            "source": {
-              "type": "calculated",
-              "expression": [
-                "DATATABLE(",
-                "    \"IsAdjusted\", INTEGER,",
-                "    {",
-                "        {0},{1}",
-                "    }",
-                ")"
-              ]
-            }
-          }
-        ]
-      },
-      {
         "name": "Teacher Substitution Request",
         "columns": [
           {
@@ -36991,6 +36962,161 @@
             "name": "% Actual Expensive (Monthly)",
             "expression": " DIVIDE([# of PO Gross Amount], [# of Monthly Sourcing Budget (Active Student)],0)",
             "formatString": "0.00%;-0.00%;0.00%"
+          }
+        ]
+      },
+      {
+        "name": "AdjustValue",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "IsAdjusted",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[IsAdjusted]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CalculatedTable 1",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE(",
+                "    \"IsAdjusted\", INTEGER,",
+                "    {",
+                "        {0},{1}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Italk Survey Overview",
+        "columns": [
+          {
+            "name": "Date Key",
+            "dataType": "string",
+            "sourceColumn": "Date Key"
+          },
+          {
+            "name": "class_code",
+            "dataType": "string",
+            "sourceColumn": "class_code"
+          },
+          {
+            "name": "topic_id",
+            "dataType": "string",
+            "sourceColumn": "topic_id"
+          },
+          {
+            "name": "topic_name",
+            "dataType": "string",
+            "sourceColumn": "topic_name"
+          },
+          {
+            "name": "Program",
+            "dataType": "string",
+            "sourceColumn": "Program"
+          },
+          {
+            "name": "Level",
+            "dataType": "string",
+            "sourceColumn": "Level"
+          },
+          {
+            "name": "coreedu_hs_session_id",
+            "dataType": "string",
+            "sourceColumn": "coreedu_hs_session_id"
+          },
+          {
+            "name": "Survey type",
+            "dataType": "string",
+            "sourceColumn": "Survey type"
+          },
+          {
+            "name": "Teacher",
+            "dataType": "string",
+            "sourceColumn": "Teacher"
+          },
+          {
+            "name": "Campus",
+            "dataType": "string",
+            "sourceColumn": "Campus"
+          },
+          {
+            "name": "Teacher Type",
+            "dataType": "string",
+            "sourceColumn": "Teacher Type"
+          },
+          {
+            "name": "Total Student",
+            "dataType": "int64",
+            "sourceColumn": "Total Student"
+          },
+          {
+            "name": "Total Score",
+            "dataType": "int64",
+            "sourceColumn": "Total Score"
+          },
+          {
+            "name": "Total Response",
+            "dataType": "int64",
+            "sourceColumn": "Total Response"
+          },
+          {
+            "name": "Avg Score",
+            "dataType": "double",
+            "sourceColumn": "Avg Score"
+          },
+          {
+            "name": "Q1",
+            "dataType": "double",
+            "sourceColumn": "Q1"
+          },
+          {
+            "name": "Q2",
+            "dataType": "double",
+            "sourceColumn": "Q2"
+          },
+          {
+            "name": "Q3",
+            "dataType": "double",
+            "sourceColumn": "Q3"
+          },
+          {
+            "name": "Q4",
+            "dataType": "double",
+            "sourceColumn": "Q4"
+          },
+          {
+            "name": "Q5",
+            "dataType": "double",
+            "sourceColumn": "Q5"
+          },
+          {
+            "name": "Q6",
+            "dataType": "double",
+            "sourceColumn": "Q6"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"Warehouse-VUSDWHPRO\",",
+                "    DWH_VW_ITALK_SURVEY_MAIN = Source{[Schema=\"DWH\",Item=\"VW_ITALK_SURVEY_MAIN\"]}[Data]",
+                "in",
+                "    DWH_VW_ITALK_SURVEY_MAIN"
+              ]
+            }
           }
         ]
       }
@@ -50064,14 +50190,6 @@
             ]
           },
           {
-            "name": "AdjustValue",
-            "columns": [
-              {
-                "name": "IsAdjusted"
-              }
-            ]
-          },
-          {
             "name": "Teacher Substitution Request",
             "columns": [
               {
@@ -52101,10 +52219,86 @@
             ]
           },
           {
+            "name": "AdjustValue",
+            "columns": [
+              {
+                "name": "IsAdjusted"
+              }
+            ]
+          },
+          {
             "name": "Lead",
             "columns": [
               {
                 "name": "Owner Team"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Overview",
+            "columns": [
+              {
+                "name": "Avg Score"
+              },
+              {
+                "name": "Campus"
+              },
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "coreedu_hs_session_id"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "Level"
+              },
+              {
+                "name": "Program"
+              },
+              {
+                "name": "Q1"
+              },
+              {
+                "name": "Q2"
+              },
+              {
+                "name": "Q3"
+              },
+              {
+                "name": "Q4"
+              },
+              {
+                "name": "Q5"
+              },
+              {
+                "name": "Q6"
+              },
+              {
+                "name": "Survey type"
+              },
+              {
+                "name": "Teacher"
+              },
+              {
+                "name": "Teacher Type"
+              },
+              {
+                "name": "topic_id"
+              },
+              {
+                "name": "topic_name"
+              },
+              {
+                "name": "Total Response"
+              },
+              {
+                "name": "Total Score"
+              },
+              {
+                "name": "Total Student"
               }
             ]
           }
@@ -62546,6 +62740,74 @@
                 "name": "% Cost per student / KPI"
               }
             ]
+          },
+          {
+            "name": "Italk Survey Overview",
+            "columns": [
+              {
+                "name": "Avg Score"
+              },
+              {
+                "name": "Campus"
+              },
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "coreedu_hs_session_id"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "Level"
+              },
+              {
+                "name": "Program"
+              },
+              {
+                "name": "Q1"
+              },
+              {
+                "name": "Q2"
+              },
+              {
+                "name": "Q3"
+              },
+              {
+                "name": "Q4"
+              },
+              {
+                "name": "Q5"
+              },
+              {
+                "name": "Q6"
+              },
+              {
+                "name": "Survey type"
+              },
+              {
+                "name": "Teacher"
+              },
+              {
+                "name": "Teacher Type"
+              },
+              {
+                "name": "topic_id"
+              },
+              {
+                "name": "topic_name"
+              },
+              {
+                "name": "Total Response"
+              },
+              {
+                "name": "Total Score"
+              },
+              {
+                "name": "Total Student"
+              }
+            ]
           }
         ]
       },
@@ -69829,6 +70091,74 @@
               },
               {
                 "name": "% Cost per student / KPI"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Overview",
+            "columns": [
+              {
+                "name": "Avg Score"
+              },
+              {
+                "name": "Campus"
+              },
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "coreedu_hs_session_id"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "Level"
+              },
+              {
+                "name": "Program"
+              },
+              {
+                "name": "Q1"
+              },
+              {
+                "name": "Q2"
+              },
+              {
+                "name": "Q3"
+              },
+              {
+                "name": "Q4"
+              },
+              {
+                "name": "Q5"
+              },
+              {
+                "name": "Q6"
+              },
+              {
+                "name": "Survey type"
+              },
+              {
+                "name": "Teacher"
+              },
+              {
+                "name": "Teacher Type"
+              },
+              {
+                "name": "topic_id"
+              },
+              {
+                "name": "topic_name"
+              },
+              {
+                "name": "Total Response"
+              },
+              {
+                "name": "Total Score"
+              },
+              {
+                "name": "Total Student"
               }
             ]
           }
@@ -79126,6 +79456,74 @@
               },
               {
                 "name": "% Cost per student / KPI"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Overview",
+            "columns": [
+              {
+                "name": "Avg Score"
+              },
+              {
+                "name": "Campus"
+              },
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "coreedu_hs_session_id"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "Level"
+              },
+              {
+                "name": "Program"
+              },
+              {
+                "name": "Q1"
+              },
+              {
+                "name": "Q2"
+              },
+              {
+                "name": "Q3"
+              },
+              {
+                "name": "Q4"
+              },
+              {
+                "name": "Q5"
+              },
+              {
+                "name": "Q6"
+              },
+              {
+                "name": "Survey type"
+              },
+              {
+                "name": "Teacher"
+              },
+              {
+                "name": "Teacher Type"
+              },
+              {
+                "name": "topic_id"
+              },
+              {
+                "name": "topic_name"
+              },
+              {
+                "name": "Total Response"
+              },
+              {
+                "name": "Total Score"
+              },
+              {
+                "name": "Total Student"
               }
             ]
           }
