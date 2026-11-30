@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Fri, 13 Nov 2026 05:13:49 GMT"
+          "Expires": "Mon, 30 Nov 2026 11:08:13 GMT"
         }
       }
     ],
@@ -35291,7 +35291,7 @@
           },
           {
             "name": "DateKey",
-            "dataType": "string",
+            "dataType": "int64",
             "sourceColumn": "DateKey"
           },
           {
@@ -35443,6 +35443,11 @@
             "name": "Team",
             "dataType": "string",
             "sourceColumn": "Team"
+          },
+          {
+            "name": "CostType",
+            "dataType": "string",
+            "sourceColumn": "CostType"
           }
         ],
         "partitions": [
@@ -51629,6 +51634,9 @@
               },
               {
                 "name": "Team"
+              },
+              {
+                "name": "CostType"
               }
             ],
             "measures": [
