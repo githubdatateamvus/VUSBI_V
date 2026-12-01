@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Mon, 30 Nov 2026 12:15:28 GMT"
+          "Expires": "Tue, 01 Dec 2026 08:58:30 GMT"
         }
       }
     ],
@@ -37106,6 +37106,11 @@
             "name": "Q6",
             "dataType": "double",
             "sourceColumn": "Q6"
+          },
+          {
+            "name": "KEY",
+            "dataType": "string",
+            "sourceColumn": "KEY"
           }
         ],
         "partitions": [
@@ -37120,6 +37125,137 @@
                 "    DWH_VW_ITALK_SURVEY_MAIN = Source{[Schema=\"DWH\",Item=\"VW_ITALK_SURVEY_MAIN\"]}[Data]",
                 "in",
                 "    DWH_VW_ITALK_SURVEY_MAIN"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Italk Survey Detail",
+        "columns": [
+          {
+            "name": "Date Key",
+            "dataType": "string",
+            "sourceColumn": "Date Key"
+          },
+          {
+            "name": "KEY",
+            "dataType": "string",
+            "sourceColumn": "KEY"
+          },
+          {
+            "name": "class_code",
+            "dataType": "string",
+            "sourceColumn": "class_code"
+          },
+          {
+            "name": "topic_id",
+            "dataType": "string",
+            "sourceColumn": "topic_id"
+          },
+          {
+            "name": "topic_name",
+            "dataType": "string",
+            "sourceColumn": "topic_name"
+          },
+          {
+            "name": "Program",
+            "dataType": "string",
+            "sourceColumn": "Program"
+          },
+          {
+            "name": "Level",
+            "dataType": "string",
+            "sourceColumn": "Level"
+          },
+          {
+            "name": "coreedu_hs_session_id",
+            "dataType": "string",
+            "sourceColumn": "coreedu_hs_session_id"
+          },
+          {
+            "name": "Survey type",
+            "dataType": "string",
+            "sourceColumn": "Survey type"
+          },
+          {
+            "name": "Teacher",
+            "dataType": "string",
+            "sourceColumn": "Teacher"
+          },
+          {
+            "name": "Campus",
+            "dataType": "string",
+            "sourceColumn": "Campus"
+          },
+          {
+            "name": "Teacher Type",
+            "dataType": "string",
+            "sourceColumn": "Teacher Type"
+          },
+          {
+            "name": "Total Student",
+            "dataType": "int64",
+            "sourceColumn": "Total Student"
+          },
+          {
+            "name": "Total Score",
+            "dataType": "int64",
+            "sourceColumn": "Total Score"
+          },
+          {
+            "name": "Total Response",
+            "dataType": "int64",
+            "sourceColumn": "Total Response"
+          },
+          {
+            "name": "Avg Score",
+            "dataType": "double",
+            "sourceColumn": "Avg Score"
+          },
+          {
+            "name": "Question",
+            "dataType": "string",
+            "sourceColumn": "Question"
+          },
+          {
+            "name": "Q_DESC",
+            "dataType": "string",
+            "sourceColumn": "Q_DESC"
+          },
+          {
+            "name": "1",
+            "dataType": "int64",
+            "sourceColumn": "1"
+          },
+          {
+            "name": "2",
+            "dataType": "int64",
+            "sourceColumn": "2"
+          },
+          {
+            "name": "3",
+            "dataType": "int64",
+            "sourceColumn": "3"
+          },
+          {
+            "name": "4",
+            "dataType": "int64",
+            "sourceColumn": "4"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"Warehouse-VUSDWHPRO\",",
+                "    DWH_VW_ITALK_SURVEY_DETAIL = Source{[Schema=\"DWH\",Item=\"VW_ITALK_SURVEY_DETAIL\"]}[Data]",
+                "in",
+                "    DWH_VW_ITALK_SURVEY_DETAIL"
               ]
             }
           }
@@ -40220,6 +40356,20 @@
         "fromColumn": "RecruitmentTeam",
         "toTable": "Teacher Type",
         "toColumn": "TeacherType"
+      },
+      {
+        "name": "897fae48-76db-4442-84f2-f46bdba47f63",
+        "fromTable": "Italk Survey Overview",
+        "fromColumn": "Date Key",
+        "toTable": "Calendar",
+        "toColumn": "Date Key"
+      },
+      {
+        "name": "61f3c4e0-84c1-4e07-acf4-7a1419c49bd3",
+        "fromTable": "Italk Survey Detail",
+        "fromColumn": "KEY",
+        "toTable": "Italk Survey Overview",
+        "toColumn": "KEY"
       }
     ],
     "perspectives": [
@@ -52307,6 +52457,80 @@
               },
               {
                 "name": "Total Student"
+              },
+              {
+                "name": "KEY"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Detail",
+            "columns": [
+              {
+                "name": "1"
+              },
+              {
+                "name": "2"
+              },
+              {
+                "name": "3"
+              },
+              {
+                "name": "4"
+              },
+              {
+                "name": "Avg Score"
+              },
+              {
+                "name": "Campus"
+              },
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "coreedu_hs_session_id"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "KEY"
+              },
+              {
+                "name": "Level"
+              },
+              {
+                "name": "Program"
+              },
+              {
+                "name": "Q_DESC"
+              },
+              {
+                "name": "Question"
+              },
+              {
+                "name": "Survey type"
+              },
+              {
+                "name": "Teacher"
+              },
+              {
+                "name": "Teacher Type"
+              },
+              {
+                "name": "topic_id"
+              },
+              {
+                "name": "topic_name"
+              },
+              {
+                "name": "Total Response"
+              },
+              {
+                "name": "Total Score"
+              },
+              {
+                "name": "Total Student"
               }
             ]
           }
@@ -62814,6 +63038,80 @@
               },
               {
                 "name": "Total Student"
+              },
+              {
+                "name": "KEY"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Detail",
+            "columns": [
+              {
+                "name": "1"
+              },
+              {
+                "name": "2"
+              },
+              {
+                "name": "3"
+              },
+              {
+                "name": "4"
+              },
+              {
+                "name": "Avg Score"
+              },
+              {
+                "name": "Campus"
+              },
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "coreedu_hs_session_id"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "KEY"
+              },
+              {
+                "name": "Level"
+              },
+              {
+                "name": "Program"
+              },
+              {
+                "name": "Q_DESC"
+              },
+              {
+                "name": "Question"
+              },
+              {
+                "name": "Survey type"
+              },
+              {
+                "name": "Teacher"
+              },
+              {
+                "name": "Teacher Type"
+              },
+              {
+                "name": "topic_id"
+              },
+              {
+                "name": "topic_name"
+              },
+              {
+                "name": "Total Response"
+              },
+              {
+                "name": "Total Score"
+              },
+              {
+                "name": "Total Student"
               }
             ]
           }
@@ -70143,6 +70441,80 @@
               },
               {
                 "name": "Q6"
+              },
+              {
+                "name": "Survey type"
+              },
+              {
+                "name": "Teacher"
+              },
+              {
+                "name": "Teacher Type"
+              },
+              {
+                "name": "topic_id"
+              },
+              {
+                "name": "topic_name"
+              },
+              {
+                "name": "Total Response"
+              },
+              {
+                "name": "Total Score"
+              },
+              {
+                "name": "Total Student"
+              },
+              {
+                "name": "KEY"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Detail",
+            "columns": [
+              {
+                "name": "1"
+              },
+              {
+                "name": "2"
+              },
+              {
+                "name": "3"
+              },
+              {
+                "name": "4"
+              },
+              {
+                "name": "Avg Score"
+              },
+              {
+                "name": "Campus"
+              },
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "coreedu_hs_session_id"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "KEY"
+              },
+              {
+                "name": "Level"
+              },
+              {
+                "name": "Program"
+              },
+              {
+                "name": "Q_DESC"
+              },
+              {
+                "name": "Question"
               },
               {
                 "name": "Survey type"
@@ -79508,6 +79880,80 @@
               },
               {
                 "name": "Q6"
+              },
+              {
+                "name": "Survey type"
+              },
+              {
+                "name": "Teacher"
+              },
+              {
+                "name": "Teacher Type"
+              },
+              {
+                "name": "topic_id"
+              },
+              {
+                "name": "topic_name"
+              },
+              {
+                "name": "Total Response"
+              },
+              {
+                "name": "Total Score"
+              },
+              {
+                "name": "Total Student"
+              },
+              {
+                "name": "KEY"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Detail",
+            "columns": [
+              {
+                "name": "1"
+              },
+              {
+                "name": "2"
+              },
+              {
+                "name": "3"
+              },
+              {
+                "name": "4"
+              },
+              {
+                "name": "Avg Score"
+              },
+              {
+                "name": "Campus"
+              },
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "coreedu_hs_session_id"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "KEY"
+              },
+              {
+                "name": "Level"
+              },
+              {
+                "name": "Program"
+              },
+              {
+                "name": "Q_DESC"
+              },
+              {
+                "name": "Question"
               },
               {
                 "name": "Survey type"
