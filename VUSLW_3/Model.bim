@@ -11157,7 +11157,18 @@
           },
           {
             "name": "New Enrol PD Revenue iTalk Amt",
-            "expression": " CALCULATE(sum('ASA Overview PD'[Payment Revenue Amount]),CONTAINSSTRING (Course[Course Type Code],\"iTalk\"),'ASA Overview PD'[New Enrol Flag]=\"New Enrol\")",
+            "expression": [
+              "",
+              "CALCULATE (",
+              "    SUM ( 'ASA Overview PD'[Payment Revenue Amount] ),",
+              "    FILTER (",
+              "        ALL ( Course[Course Type Code] ),",
+              "        CONTAINSSTRING ( Course[Course Type Code], \"iTalk\" )",
+              "            || CONTAINSSTRING ( Course[Course Type Code], \"TW\" )",
+              "    ),",
+              "    'ASA Overview PD'[New Enrol Flag] = \"New Enrol\"",
+              ")"
+            ],
             "formatString": "#,0",
             "displayFolder": "Revenue"
           },
@@ -31582,6 +31593,35 @@
         ]
       },
       {
+        "name": "AdjustValue",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "IsAdjusted",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[IsAdjusted]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CalculatedTable 1",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE(",
+                "    \"IsAdjusted\", INTEGER,",
+                "    {",
+                "        {0},{1}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
         "name": "Teacher Substitution Request",
         "columns": [
           {
@@ -36967,35 +37007,6 @@
             "name": "% Actual Expensive (Monthly)",
             "expression": " DIVIDE([# of PO Gross Amount], [# of Monthly Sourcing Budget (Active Student)],0)",
             "formatString": "0.00%;-0.00%;0.00%"
-          }
-        ]
-      },
-      {
-        "name": "AdjustValue",
-        "columns": [
-          {
-            "type": "calculatedTableColumn",
-            "name": "IsAdjusted",
-            "dataType": "int64",
-            "isNameInferred": true,
-            "isDataTypeInferred": true,
-            "sourceColumn": "[IsAdjusted]"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "CalculatedTable 1",
-            "source": {
-              "type": "calculated",
-              "expression": [
-                "DATATABLE(",
-                "    \"IsAdjusted\", INTEGER,",
-                "    {",
-                "        {0},{1}",
-                "    }",
-                ")"
-              ]
-            }
           }
         ]
       },
@@ -50345,6 +50356,14 @@
             ]
           },
           {
+            "name": "AdjustValue",
+            "columns": [
+              {
+                "name": "IsAdjusted"
+              }
+            ]
+          },
+          {
             "name": "Teacher Substitution Request",
             "columns": [
               {
@@ -52373,14 +52392,6 @@
               },
               {
                 "name": "% Actual Expensive (Monthly)"
-              }
-            ]
-          },
-          {
-            "name": "AdjustValue",
-            "columns": [
-              {
-                "name": "IsAdjusted"
               }
             ]
           },
