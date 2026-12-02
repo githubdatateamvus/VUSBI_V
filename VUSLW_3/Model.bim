@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Tue, 01 Dec 2026 08:58:30 GMT"
+          "Expires": "Wed, 02 Dec 2026 04:31:51 GMT"
         }
       }
     ],
@@ -31593,35 +31593,6 @@
         ]
       },
       {
-        "name": "AdjustValue",
-        "columns": [
-          {
-            "type": "calculatedTableColumn",
-            "name": "IsAdjusted",
-            "dataType": "int64",
-            "isNameInferred": true,
-            "isDataTypeInferred": true,
-            "sourceColumn": "[IsAdjusted]"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "CalculatedTable 1",
-            "source": {
-              "type": "calculated",
-              "expression": [
-                "DATATABLE(",
-                "    \"IsAdjusted\", INTEGER,",
-                "    {",
-                "        {0},{1}",
-                "    }",
-                ")"
-              ]
-            }
-          }
-        ]
-      },
-      {
         "name": "Teacher Substitution Request",
         "columns": [
           {
@@ -37011,6 +36982,35 @@
         ]
       },
       {
+        "name": "AdjustValue",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "IsAdjusted",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[IsAdjusted]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CalculatedTable 1",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE(",
+                "    \"IsAdjusted\", INTEGER,",
+                "    {",
+                "        {0},{1}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
         "name": "Italk Survey Overview",
         "columns": [
           {
@@ -37253,6 +37253,21 @@
             "name": "4",
             "dataType": "int64",
             "sourceColumn": "4"
+          },
+          {
+            "name": "Date Survey",
+            "dataType": "dateTime",
+            "sourceColumn": "Date Survey"
+          },
+          {
+            "name": "Total Question Score",
+            "dataType": "int64",
+            "sourceColumn": "Total Question Score"
+          },
+          {
+            "name": "Avg Total Question Score",
+            "dataType": "double",
+            "sourceColumn": "Avg Total Question Score"
           }
         ],
         "partitions": [
@@ -50356,14 +50371,6 @@
             ]
           },
           {
-            "name": "AdjustValue",
-            "columns": [
-              {
-                "name": "IsAdjusted"
-              }
-            ]
-          },
-          {
             "name": "Teacher Substitution Request",
             "columns": [
               {
@@ -52396,6 +52403,14 @@
             ]
           },
           {
+            "name": "AdjustValue",
+            "columns": [
+              {
+                "name": "IsAdjusted"
+              }
+            ]
+          },
+          {
             "name": "Lead",
             "columns": [
               {
@@ -52542,6 +52557,15 @@
               },
               {
                 "name": "Total Student"
+              },
+              {
+                "name": "Date Survey"
+              },
+              {
+                "name": "Total Question Score"
+              },
+              {
+                "name": "Avg Total Question Score"
               }
             ]
           }
@@ -63123,6 +63147,15 @@
               },
               {
                 "name": "Total Student"
+              },
+              {
+                "name": "Date Survey"
+              },
+              {
+                "name": "Total Question Score"
+              },
+              {
+                "name": "Avg Total Question Score"
               }
             ]
           }
@@ -70550,6 +70583,15 @@
               },
               {
                 "name": "Total Student"
+              },
+              {
+                "name": "Date Survey"
+              },
+              {
+                "name": "Total Question Score"
+              },
+              {
+                "name": "Avg Total Question Score"
               }
             ]
           }
@@ -79989,6 +80031,15 @@
               },
               {
                 "name": "Total Student"
+              },
+              {
+                "name": "Date Survey"
+              },
+              {
+                "name": "Total Question Score"
+              },
+              {
+                "name": "Avg Total Question Score"
               }
             ]
           }
