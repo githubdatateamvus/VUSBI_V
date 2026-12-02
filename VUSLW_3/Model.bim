@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Wed, 02 Dec 2026 09:18:09 GMT"
+          "Expires": "Wed, 02 Dec 2026 11:50:36 GMT"
         }
       }
     ],
@@ -37075,7 +37075,7 @@
           },
           {
             "name": "Total Score",
-            "dataType": "int64",
+            "dataType": "double",
             "sourceColumn": "Total Score"
           },
           {
