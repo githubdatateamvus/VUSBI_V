@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Wed, 02 Dec 2026 04:31:51 GMT"
+          "Expires": "Wed, 02 Dec 2026 09:18:09 GMT"
         }
       }
     ],
@@ -37122,6 +37122,11 @@
             "name": "KEY",
             "dataType": "string",
             "sourceColumn": "KEY"
+          },
+          {
+            "name": "Branch Key",
+            "dataType": "string",
+            "sourceColumn": "Branch Key"
           }
         ],
         "partitions": [
@@ -37282,6 +37287,62 @@
                 "    DWH_VW_ITALK_SURVEY_DETAIL = Source{[Schema=\"DWH\",Item=\"VW_ITALK_SURVEY_DETAIL\"]}[Data]",
                 "in",
                 "    DWH_VW_ITALK_SURVEY_DETAIL"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Italk Survey Detail Raw",
+        "columns": [
+          {
+            "name": "Date Key",
+            "dataType": "string",
+            "sourceColumn": "Date Key"
+          },
+          {
+            "name": "KEY",
+            "dataType": "string",
+            "sourceColumn": "KEY"
+          },
+          {
+            "name": "class_code",
+            "dataType": "string",
+            "sourceColumn": "class_code"
+          },
+          {
+            "name": "student_code",
+            "dataType": "string",
+            "sourceColumn": "student_code"
+          },
+          {
+            "name": "Question",
+            "dataType": "string",
+            "sourceColumn": "Question"
+          },
+          {
+            "name": "Q_DESC",
+            "dataType": "string",
+            "sourceColumn": "Q_DESC"
+          },
+          {
+            "name": "result",
+            "dataType": "string",
+            "sourceColumn": "result"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"Warehouse-VUSDWHPRO\",",
+                "    DWH_VW_ITALK_SURVEY_DETAIL_RAW = Source{[Schema=\"DWH\",Item=\"VW_ITALK_SURVEY_DETAIL_RAW\"]}[Data]",
+                "in",
+                "    DWH_VW_ITALK_SURVEY_DETAIL_RAW"
               ]
             }
           }
@@ -40396,6 +40457,20 @@
         "fromColumn": "KEY",
         "toTable": "Italk Survey Overview",
         "toColumn": "KEY"
+      },
+      {
+        "name": "a86e2f16-9d53-4d17-b46c-aa8ede9bd25f",
+        "fromTable": "Italk Survey Detail Raw",
+        "fromColumn": "KEY",
+        "toTable": "Italk Survey Overview",
+        "toColumn": "KEY"
+      },
+      {
+        "name": "5666dce0-06b2-4668-8453-f394da85471f",
+        "fromTable": "Italk Survey Overview",
+        "fromColumn": "Branch Key",
+        "toTable": "Campus",
+        "toColumn": "ASA Branch Key"
       }
     ],
     "perspectives": [
@@ -52486,6 +52561,9 @@
               },
               {
                 "name": "KEY"
+              },
+              {
+                "name": "Branch Key"
               }
             ]
           },
@@ -52566,6 +52644,32 @@
               },
               {
                 "name": "Avg Total Question Score"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Detail Raw",
+            "columns": [
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "KEY"
+              },
+              {
+                "name": "Q_DESC"
+              },
+              {
+                "name": "Question"
+              },
+              {
+                "name": "result"
+              },
+              {
+                "name": "student_code"
               }
             ]
           }
@@ -63076,6 +63180,9 @@
               },
               {
                 "name": "KEY"
+              },
+              {
+                "name": "Branch Key"
               }
             ]
           },
@@ -63156,6 +63263,32 @@
               },
               {
                 "name": "Avg Total Question Score"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Detail Raw",
+            "columns": [
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "KEY"
+              },
+              {
+                "name": "Q_DESC"
+              },
+              {
+                "name": "Question"
+              },
+              {
+                "name": "result"
+              },
+              {
+                "name": "student_code"
               }
             ]
           }
@@ -70512,6 +70645,9 @@
               },
               {
                 "name": "KEY"
+              },
+              {
+                "name": "Branch Key"
               }
             ]
           },
@@ -70592,6 +70728,32 @@
               },
               {
                 "name": "Avg Total Question Score"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Detail Raw",
+            "columns": [
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "KEY"
+              },
+              {
+                "name": "Q_DESC"
+              },
+              {
+                "name": "Question"
+              },
+              {
+                "name": "result"
+              },
+              {
+                "name": "student_code"
               }
             ]
           }
@@ -79960,6 +80122,9 @@
               },
               {
                 "name": "KEY"
+              },
+              {
+                "name": "Branch Key"
               }
             ]
           },
@@ -80040,6 +80205,32 @@
               },
               {
                 "name": "Avg Total Question Score"
+              }
+            ]
+          },
+          {
+            "name": "Italk Survey Detail Raw",
+            "columns": [
+              {
+                "name": "class_code"
+              },
+              {
+                "name": "Date Key"
+              },
+              {
+                "name": "KEY"
+              },
+              {
+                "name": "Q_DESC"
+              },
+              {
+                "name": "Question"
+              },
+              {
+                "name": "result"
+              },
+              {
+                "name": "student_code"
               }
             ]
           }
