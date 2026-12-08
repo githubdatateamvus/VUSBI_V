@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Wed, 02 Dec 2026 11:50:36 GMT"
+          "Expires": "Tue, 08 Dec 2026 04:54:43 GMT"
         }
       }
     ],
@@ -37347,6 +37347,132 @@
             }
           }
         ]
+      },
+      {
+        "name": "TQM Placement Test",
+        "columns": [
+          {
+            "name": "PlacementtestID",
+            "dataType": "string",
+            "sourceColumn": "PlacementtestID"
+          },
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey"
+          },
+          {
+            "name": "PTChannel",
+            "dataType": "string",
+            "sourceColumn": "PTChannel"
+          },
+          {
+            "name": "AccessTestCode",
+            "dataType": "string",
+            "sourceColumn": "AccessTestCode"
+          },
+          {
+            "name": "SignDate",
+            "dataType": "string",
+            "sourceColumn": "SignDate"
+          },
+          {
+            "name": "ShowDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ShowDate"
+          },
+          {
+            "name": "SkillOral",
+            "dataType": "string",
+            "sourceColumn": "SkillOral"
+          },
+          {
+            "name": "SkillWritten",
+            "dataType": "string",
+            "sourceColumn": "SkillWritten"
+          },
+          {
+            "name": "FinalLevel",
+            "dataType": "string",
+            "sourceColumn": "FinalLevel"
+          },
+          {
+            "name": "FinalProgram",
+            "dataType": "string",
+            "sourceColumn": "FinalProgram"
+          },
+          {
+            "name": "FinalScore",
+            "dataType": "double",
+            "sourceColumn": "FinalScore"
+          },
+          {
+            "name": "StudentCode",
+            "dataType": "string",
+            "sourceColumn": "StudentCode"
+          },
+          {
+            "name": "STD Name",
+            "dataType": "string",
+            "sourceColumn": "STD Name"
+          },
+          {
+            "name": "StatusCodeName",
+            "dataType": "string",
+            "sourceColumn": "StatusCodeName"
+          },
+          {
+            "name": "TestCampusCode",
+            "dataType": "string",
+            "sourceColumn": "TestCampusCode"
+          },
+          {
+            "name": "StudyCampusCode",
+            "dataType": "string",
+            "sourceColumn": "StudyCampusCode"
+          },
+          {
+            "name": "StudyLevelCode",
+            "dataType": "string",
+            "sourceColumn": "StudyLevelCode"
+          },
+          {
+            "name": "TestingDate",
+            "dataType": "dateTime",
+            "sourceColumn": "TestingDate"
+          },
+          {
+            "name": "TeacherCode",
+            "dataType": "string",
+            "sourceColumn": "TeacherCode"
+          },
+          {
+            "name": "Main Campus Code",
+            "dataType": "string",
+            "sourceColumn": "Main Campus Code"
+          },
+          {
+            "name": "Note",
+            "dataType": "string",
+            "sourceColumn": "Note"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"Warehouse-VUSDWHPRO\",",
+                "    DWH_VW_TQM_CORE_PLACEMENTTEST_F = Source{[Schema=\"DWH\",Item=\"VW_TQM_CORE_PLACEMENTTEST_F\"]}[Data]",
+                "in",
+                "    DWH_VW_TQM_CORE_PLACEMENTTEST_F"
+              ]
+            }
+          }
+        ]
       }
     ],
     "relationships": [
@@ -40471,6 +40597,13 @@
         "fromColumn": "Branch Key",
         "toTable": "Campus",
         "toColumn": "ASA Branch Key"
+      },
+      {
+        "name": "db094e7e-138d-4f71-a7fa-d5c2dc227fe6",
+        "fromTable": "TQM Placement Test",
+        "fromColumn": "DateKey",
+        "toTable": "Calendar",
+        "toColumn": "Date Key"
       }
     ],
     "perspectives": [
@@ -52672,6 +52805,74 @@
                 "name": "student_code"
               }
             ]
+          },
+          {
+            "name": "TQM Placement Test",
+            "columns": [
+              {
+                "name": "AccessTestCode"
+              },
+              {
+                "name": "DateKey"
+              },
+              {
+                "name": "FinalLevel"
+              },
+              {
+                "name": "FinalProgram"
+              },
+              {
+                "name": "FinalScore"
+              },
+              {
+                "name": "Main Campus Code"
+              },
+              {
+                "name": "Note"
+              },
+              {
+                "name": "PlacementtestID"
+              },
+              {
+                "name": "PTChannel"
+              },
+              {
+                "name": "ShowDate"
+              },
+              {
+                "name": "SignDate"
+              },
+              {
+                "name": "SkillOral"
+              },
+              {
+                "name": "SkillWritten"
+              },
+              {
+                "name": "StatusCodeName"
+              },
+              {
+                "name": "STD Name"
+              },
+              {
+                "name": "StudentCode"
+              },
+              {
+                "name": "StudyCampusCode"
+              },
+              {
+                "name": "StudyLevelCode"
+              },
+              {
+                "name": "TeacherCode"
+              },
+              {
+                "name": "TestCampusCode"
+              },
+              {
+                "name": "TestingDate"
+              }
+            ]
           }
         ]
       },
@@ -63291,6 +63492,74 @@
                 "name": "student_code"
               }
             ]
+          },
+          {
+            "name": "TQM Placement Test",
+            "columns": [
+              {
+                "name": "AccessTestCode"
+              },
+              {
+                "name": "DateKey"
+              },
+              {
+                "name": "FinalLevel"
+              },
+              {
+                "name": "FinalProgram"
+              },
+              {
+                "name": "FinalScore"
+              },
+              {
+                "name": "Main Campus Code"
+              },
+              {
+                "name": "Note"
+              },
+              {
+                "name": "PlacementtestID"
+              },
+              {
+                "name": "PTChannel"
+              },
+              {
+                "name": "ShowDate"
+              },
+              {
+                "name": "SignDate"
+              },
+              {
+                "name": "SkillOral"
+              },
+              {
+                "name": "SkillWritten"
+              },
+              {
+                "name": "StatusCodeName"
+              },
+              {
+                "name": "STD Name"
+              },
+              {
+                "name": "StudentCode"
+              },
+              {
+                "name": "StudyCampusCode"
+              },
+              {
+                "name": "StudyLevelCode"
+              },
+              {
+                "name": "TeacherCode"
+              },
+              {
+                "name": "TestCampusCode"
+              },
+              {
+                "name": "TestingDate"
+              }
+            ]
           }
         ]
       },
@@ -70754,6 +71023,74 @@
               },
               {
                 "name": "student_code"
+              }
+            ]
+          },
+          {
+            "name": "TQM Placement Test",
+            "columns": [
+              {
+                "name": "AccessTestCode"
+              },
+              {
+                "name": "DateKey"
+              },
+              {
+                "name": "FinalLevel"
+              },
+              {
+                "name": "FinalProgram"
+              },
+              {
+                "name": "FinalScore"
+              },
+              {
+                "name": "Main Campus Code"
+              },
+              {
+                "name": "Note"
+              },
+              {
+                "name": "PlacementtestID"
+              },
+              {
+                "name": "PTChannel"
+              },
+              {
+                "name": "ShowDate"
+              },
+              {
+                "name": "SignDate"
+              },
+              {
+                "name": "SkillOral"
+              },
+              {
+                "name": "SkillWritten"
+              },
+              {
+                "name": "StatusCodeName"
+              },
+              {
+                "name": "STD Name"
+              },
+              {
+                "name": "StudentCode"
+              },
+              {
+                "name": "StudyCampusCode"
+              },
+              {
+                "name": "StudyLevelCode"
+              },
+              {
+                "name": "TeacherCode"
+              },
+              {
+                "name": "TestCampusCode"
+              },
+              {
+                "name": "TestingDate"
               }
             ]
           }
@@ -80233,6 +80570,74 @@
                 "name": "student_code"
               }
             ]
+          },
+          {
+            "name": "TQM Placement Test",
+            "columns": [
+              {
+                "name": "AccessTestCode"
+              },
+              {
+                "name": "DateKey"
+              },
+              {
+                "name": "FinalLevel"
+              },
+              {
+                "name": "FinalProgram"
+              },
+              {
+                "name": "FinalScore"
+              },
+              {
+                "name": "Main Campus Code"
+              },
+              {
+                "name": "Note"
+              },
+              {
+                "name": "PlacementtestID"
+              },
+              {
+                "name": "PTChannel"
+              },
+              {
+                "name": "ShowDate"
+              },
+              {
+                "name": "SignDate"
+              },
+              {
+                "name": "SkillOral"
+              },
+              {
+                "name": "SkillWritten"
+              },
+              {
+                "name": "StatusCodeName"
+              },
+              {
+                "name": "STD Name"
+              },
+              {
+                "name": "StudentCode"
+              },
+              {
+                "name": "StudyCampusCode"
+              },
+              {
+                "name": "StudyLevelCode"
+              },
+              {
+                "name": "TeacherCode"
+              },
+              {
+                "name": "TestCampusCode"
+              },
+              {
+                "name": "TestingDate"
+              }
+            ]
           }
         ]
       }
@@ -80245,11 +80650,6 @@
           {
             "memberName": "nhely@vus-etsc.edu.vn",
             "memberId": "nhely@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "quocle@vus-etsc.edu.vn",
-            "memberId": "quocle@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -80338,11 +80738,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "anh.phan@vus-etsc.edu.vn",
-            "memberId": "anh.phan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "mynguyen@vus-etsc.edu.vn",
             "memberId": "mynguyen@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -80405,11 +80800,6 @@
           {
             "memberName": "thaonguyen@vus-etsc.edu.vn",
             "memberId": "thaonguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "trinhdo@vus-etsc.edu.vn",
-            "memberId": "trinhdo@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -80528,11 +80918,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "phutran@vus-etsc.edu.vn",
-            "memberId": "phutran@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "khoatran@vus-etsc.edu.vn",
             "memberId": "khoatran@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -80553,18 +80938,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "dung.nguyen@vus-etsc.edu.vn",
-            "memberId": "dung.nguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "huongle@vus-etsc.edu.vn",
             "memberId": "huongle@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "kiennguyen@vus-etsc.edu.vn",
-            "memberId": "kiennguyen@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -80580,11 +80955,6 @@
           {
             "memberName": "hang.lt@vus-etsc.edu.vn",
             "memberId": "hang.lt@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "anhntl@vus-etsc.edu.vn",
-            "memberId": "anhntl@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -80623,11 +80993,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "trangnguyen@vus-etsc.edu.vn",
-            "memberId": "trangnguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "linh.ntp@vus-etsc.edu.vn",
             "memberId": "linh.ntp@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -80643,123 +81008,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "lenguyen@vus-etsc.edu.vn",
-            "memberId": "lenguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "binhle@vus-etsc.edu.vn",
-            "memberId": "binhle@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "daonx@vus-etsc.edu.vn",
-            "memberId": "daonx@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "anh.nguyenthien@vus-etsc.edu.vn",
-            "memberId": "anh.nguyenthien@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "lanh.pham@vus-etsc.edu.vn",
-            "memberId": "lanh.pham@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "phuc.nguyenhoang@vus-etsc.edu.vn",
             "memberId": "phuc.nguyenhoang@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "y.nguyen@vus-etsc.edu.vn",
-            "memberId": "y.nguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thaovo@vus-etsc.edu.vn",
-            "memberId": "thaovo@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "anhphan@vus-etsc.edu.vn",
-            "memberId": "anhphan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "daobui@vus-etsc.edu.vn",
-            "memberId": "daobui@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "tuongvi.nguyenthi@vus-etsc.edu.vn",
-            "memberId": "tuongvi.nguyenthi@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ty.le@vus-etsc.edu.vn",
-            "memberId": "ty.le@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ngoc.le@vus-etsc.edu.vn",
-            "memberId": "ngoc.le@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "anh.phung@vus-etsc.edu.vn",
-            "memberId": "anh.phung@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thao.hln@vus-etsc.edu.vn",
-            "memberId": "thao.hln@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "trungnghianguyen@vus-etsc.edu.vn",
-            "memberId": "trungnghianguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "duong.ltt@vus-etsc.edu.vn",
-            "memberId": "duong.ltt@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ngocanhha@vus-etsc.edu.vn",
-            "memberId": "ngocanhha@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "phuong.nh@vus-etsc.edu.vn",
-            "memberId": "phuong.nh@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thaovy.phamthi@vus-etsc.edu.vn",
-            "memberId": "thaovy.phamthi@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "hientruong@vus-etsc.edu.vn",
-            "memberId": "hientruong@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "vantran@vus-etsc.edu.vn",
-            "memberId": "vantran@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nhunguyen.tq@vus-etsc.edu.vn",
-            "memberId": "nhunguyen.tq@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "hanto@vus-etsc.edu.vn",
-            "memberId": "hanto@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -80768,113 +81018,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "nguyenthimyuyen@vus-etsc.edu.vn",
-            "memberId": "nguyenthimyuyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "duy.ngo@vus-etsc.edu.vn",
-            "memberId": "duy.ngo@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "hongsenhuynh@vus-etsc.edu.vn",
-            "memberId": "hongsenhuynh@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "minhthuy.nguyen@vus-etsc.edu.vn",
-            "memberId": "minhthuy.nguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thaivan@vus-etsc.edu.vn",
-            "memberId": "thaivan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nganvo@vus-etsc.edu.vn",
-            "memberId": "nganvo@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "tien.nguyenut@vus-etsc.edu.vn",
-            "memberId": "tien.nguyenut@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nhi.nna@vus-etsc.edu.vn",
-            "memberId": "nhi.nna@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "thom.dt@vus-etsc.edu.vn",
             "memberId": "thom.dt@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "trinh.tlt@vus-etsc.edu.vn",
-            "memberId": "trinh.tlt@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nganpham.t@vus-etsc.edu.vn",
-            "memberId": "nganpham.t@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "giaungoc@vus-etsc.edu.vn",
-            "memberId": "giaungoc@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thuytrangtruongthi@vus-etsc.edu.vn",
-            "memberId": "thuytrangtruongthi@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thoho@vus-etsc.edu.vn",
-            "memberId": "thoho@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nghi.vo@vus-etsc.edu.vn",
-            "memberId": "nghi.vo@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ngocchau.nguyenthi@vus-etsc.edu.vn",
-            "memberId": "ngocchau.nguyenthi@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "diem.nbp@vus-etsc.edu.vn",
-            "memberId": "diem.nbp@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thaomai@vus-etsc.edu.vn",
-            "memberId": "thaomai@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "trang.ttt@vus-etsc.edu.vn",
-            "memberId": "trang.ttt@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "vy.huynh@vus-etsc.edu.vn",
-            "memberId": "vy.huynh@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "anh.ndm@vus-etsc.edu.vn",
-            "memberId": "anh.ndm@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "quangpd@vus-etsc.edu.vn",
-            "memberId": "quangpd@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -80903,16 +81048,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "vinh.nq@vus-etsc.edu.vn",
-            "memberId": "vinh.nq@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ceo.room@vus-etsc.edu.vn",
-            "memberId": "ceo.room@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "chau.tran@vus-etsc.edu.vn",
             "memberId": "chau.tran@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -80920,16 +81055,6 @@
           {
             "memberName": "quynh.tran@vus-etsc.edu.vn",
             "memberId": "quynh.tran@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thantc@vus-etsc.edu.vn",
-            "memberId": "thantc@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "phuong.nguyent@vus-etsc.edu.vn",
-            "memberId": "phuong.nguyent@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -80945,11 +81070,6 @@
           {
             "memberName": "huong.nt@vus-etsc.edu.vn",
             "memberId": "huong.nt@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nhu.luq@vus-etsc.edu.vn",
-            "memberId": "nhu.luq@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -80973,21 +81093,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "hang.nguyenm@vus-etsc.edu.vn",
-            "memberId": "hang.nguyenm@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "hong.nguyen@vus-etsc.edu.vn",
-            "memberId": "hong.nguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "luandang@vus-etsc.edu.vn",
-            "memberId": "luandang@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "trang.th@vus-etsc.edu.vn",
             "memberId": "trang.th@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -80998,28 +81103,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "nganchu@vus-etsc.edu.vn",
-            "memberId": "nganchu@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "tran.huynh@vus-etsc.edu.vn",
-            "memberId": "tran.huynh@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ha.tran@vus-etsc.edu.vn",
-            "memberId": "ha.tran@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "ha.nguyen@vus-etsc.edu.vn",
             "memberId": "ha.nguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "phuongnghi.ho@vus-etsc.edu.vn",
-            "memberId": "phuongnghi.ho@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81043,43 +81128,13 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "huynhtai.nguyen@vus-etsc.edu.vn",
-            "memberId": "huynhtai.nguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "kieutrang.nguyen@vus-etsc.edu.vn",
-            "memberId": "kieutrang.nguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "nghialuong@vus-etsc.edu.vn",
             "memberId": "nghialuong@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "thaoht@vus-etsc.edu.vn",
-            "memberId": "thaoht@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "huyenvt@vus-etsc.edu.vn",
-            "memberId": "huyenvt@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "phale@vus-etsc.edu.vn",
             "memberId": "phale@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ycai@vus-etsc.edu.vn",
-            "memberId": "ycai@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ha.nguyent@vus-etsc.edu.vn",
-            "memberId": "ha.nguyent@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81103,11 +81158,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "thuydiemnguyenthi@vus-etsc.edu.vn",
-            "memberId": "thuydiemnguyenthi@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "ha.thu@vus-etsc.edu.vn",
             "memberId": "ha.thu@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81125,11 +81175,6 @@
           {
             "memberName": "trinhntq@vus-etsc.edu.vn",
             "memberId": "trinhntq@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "dung.nh@vus-etsc.edu.vn",
-            "memberId": "dung.nh@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81153,31 +81198,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "tai.nguyenhuu@vus-etsc.edu.vn",
-            "memberId": "tai.nguyenhuu@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "huyen.nan@vus-etsc.edu.vn",
-            "memberId": "huyen.nan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thomnguyent@vus-etsc.edu.vn",
-            "memberId": "thomnguyent@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thuy.tv@vus-etsc.edu.vn",
-            "memberId": "thuy.tv@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "trinh.nkp@vus-etsc.edu.vn",
-            "memberId": "trinh.nkp@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "tuyenngo@vus-etsc.edu.vn",
             "memberId": "tuyenngo@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81185,16 +81205,6 @@
           {
             "memberName": "ngocphan@vus-etsc.edu.vn",
             "memberId": "ngocphan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "tinh.pham@vus-etsc.edu.vn",
-            "memberId": "tinh.pham@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "long.huynh@vus-etsc.edu.vn",
-            "memberId": "long.huynh@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81213,16 +81223,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "tien.tranmanh@vus-etsc.edu.vn",
-            "memberId": "tien.tranmanh@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "hien.tm@vus-etsc.edu.vn",
-            "memberId": "hien.tm@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "hau.nguyent@vus-etsc.edu.vn",
             "memberId": "hau.nguyent@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81233,23 +81233,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "truclinhnguyen@vus-etsc.edu.vn",
-            "memberId": "truclinhnguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "trangtranq@vus-etsc.edu.vn",
-            "memberId": "trangtranq@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "tuanhang@vus-etsc.edu.vn",
             "memberId": "tuanhang@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ngocdam@vus-etsc.edu.vn",
-            "memberId": "ngocdam@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81258,23 +81243,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "tram.ttn@vus-etsc.edu.vn",
-            "memberId": "tram.ttn@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "duyentran@vus-etsc.edu.vn",
-            "memberId": "duyentran@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "luan.nguyen@vus-etsc.edu.vn",
             "memberId": "luan.nguyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ha.le@vus-etsc.edu.vn",
-            "memberId": "ha.le@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81283,33 +81253,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "taint@vus-etsc.edu.vn",
-            "memberId": "taint@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "kienvo@vus-etsc.edu.vn",
-            "memberId": "kienvo@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "anhld@vus-etsc.edu.vn",
             "memberId": "anhld@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "khue.lai@vus-etsc.edu.vn",
-            "memberId": "khue.lai@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "vinh.vu@vus-etsc.edu.vn",
-            "memberId": "vinh.vu@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ngan.ptth@vus-etsc.edu.vn",
-            "memberId": "ngan.ptth@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81320,16 +81265,6 @@
           {
             "memberName": "thaonguyentt@vus-etsc.edu.vn",
             "memberId": "thaonguyentt@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "ngandoan@vus-etsc.edu.vn",
-            "memberId": "ngandoan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "linh.lethuy@vus-etsc.edu.vn",
-            "memberId": "linh.lethuy@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81353,11 +81288,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "tranaiman@vus-etsc.edu.vn",
-            "memberId": "tranaiman@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "hoanghuy.pham@vus-etsc.edu.vn",
             "memberId": "hoanghuy.pham@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81365,11 +81295,6 @@
           {
             "memberName": "thienthanh.ln@vus-etsc.edu.vn",
             "memberId": "thienthanh.ln@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "an.tran@vus-etsc.edu.vn",
-            "memberId": "an.tran@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81418,11 +81343,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "khangluu@vus-etsc.edu.vn",
-            "memberId": "khangluu@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "quyenle@vus-etsc.edu.vn",
             "memberId": "quyenle@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81443,11 +81363,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "POC-Fabric@vus-etsc.edu.vn",
-            "memberId": "POC-Fabric@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "nhonnguyentrung@vus-etsc.edu.vn",
             "memberId": "nhonnguyentrung@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81460,11 +81375,6 @@
           {
             "memberName": "phamthihonghieu@vus-etsc.edu.vn",
             "memberId": "phamthihonghieu@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "truongngocthanhvy@vus-etsc.edu.vn",
-            "memberId": "truongngocthanhvy@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81493,11 +81403,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "phamquocsi@vus-etsc.edu.vn",
-            "memberId": "phamquocsi@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "linhtran@vus-etsc.edu.vn",
             "memberId": "linhtran@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81518,16 +81423,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "thudta@vus-etsc.edu.vn",
-            "memberId": "thudta@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "yenvuong@vus-etsc.edu.vn",
-            "memberId": "yenvuong@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "luongnguyen@vus-etsc.edu.vn",
             "memberId": "luongnguyen@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81535,16 +81430,6 @@
           {
             "memberName": "tutran@vus-etsc.edu.vn",
             "memberId": "tutran@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "datateamtest@vus-etsc.edu.vn",
-            "memberId": "datateamtest@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "lethuygiang@vus-etsc.edu.vn",
-            "memberId": "lethuygiang@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81593,11 +81478,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "nguyenthiminhtrang@vus-etsc.edu.vn",
-            "memberId": "nguyenthiminhtrang@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "locvo@vus-etsc.edu.vn",
             "memberId": "locvo@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81613,18 +81493,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "phanquangvu1@vus-etsc.edu.vn",
-            "memberId": "phanquangvu1@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "khangbhh@vus-etsc.edu.vn",
             "memberId": "khangbhh@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "tranthithuthuy@vus-etsc.edu.vn",
-            "memberId": "tranthithuthuy@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81643,11 +81513,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "lethihongvan@vus-etsc.edu.vn",
-            "memberId": "lethihongvan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "lengochuyentran@vus-etsc.edu.vn",
             "memberId": "lengochuyentran@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81655,21 +81520,6 @@
           {
             "memberName": "buitanlinh@vus-etsc.edu.vn",
             "memberId": "buitanlinh@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nguyenthithuyvan@vus-etsc.edu.vn",
-            "memberId": "nguyenthithuyvan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "lengocphuonghuyen@vus-etsc.edu.vn",
-            "memberId": "lengocphuonghuyen@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "leminhquan@vus-etsc.edu.vn",
-            "memberId": "leminhquan@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81713,11 +81563,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "mekong@vus-etsc.edu.vn",
-            "memberId": "mekong@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "nguyenvuthaovi@vus-etsc.edu.vn",
             "memberId": "nguyenvuthaovi@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81725,11 +81570,6 @@
           {
             "memberName": "lehoangbao@vus-etsc.edu.vn",
             "memberId": "lehoangbao@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "lenguyenbinhphuong@vus-etsc.edu.vn",
-            "memberId": "lenguyenbinhphuong@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81745,11 +81585,6 @@
           {
             "memberName": "duyenntm@vus-etsc.edu.vn",
             "memberId": "duyenntm@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "thuyvi.nguyen@vus-etsc.edu.vn",
-            "memberId": "thuyvi.nguyen@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           },
           {
@@ -81778,33 +81613,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "hoquangduongdoan@vus-etsc.edu.vn",
-            "memberId": "hoquangduongdoan@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "lythingocnga@vus-etsc.edu.vn",
-            "memberId": "lythingocnga@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nguyenthuthao@vus-etsc.edu.vn",
-            "memberId": "nguyenthuthao@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "buithanhthanh@vus-etsc.edu.vn",
             "memberId": "buithanhthanh@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "tranngoctram1@vus-etsc.edu.vn",
-            "memberId": "tranngoctram1@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
-            "memberName": "nguyenthithaonhi1@vus-etsc.edu.vn",
-            "memberId": "nguyenthithaonhi1@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           }
         ],
@@ -81832,8 +81642,11 @@
       {
         "name": "ClientCompatibilityLevel",
         "value": "800"
+      },
+      {
+        "name": "__TEdtr",
+        "value": "1"
       }
     ]
-  },
-  "id": "SemanticModel"
+  }
 }
