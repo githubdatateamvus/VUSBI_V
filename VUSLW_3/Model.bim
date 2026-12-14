@@ -81621,6 +81621,11 @@
             "memberName": "nguyenthithaonhi1@vus-etsc.edu.vn",
             "memberId": "nguyenthithaonhi1@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
+          },
+          {
+            "memberName": "minhthuy.nguyen@vus-etsc.edu.vn",
+            "memberId": "minhthuy.nguyen@vus-etsc.edu.vn",
+            "identityProvider": "AzureAD"
           }
         ],
         "tablePermissions": [
