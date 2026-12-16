@@ -81265,11 +81265,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "marketing@vus-etsc.edu.vn",
-            "memberId": "marketing@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "anhld@vus-etsc.edu.vn",
             "memberId": "anhld@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
