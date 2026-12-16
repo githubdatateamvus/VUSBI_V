@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Tue, 08 Dec 2026 10:39:00 GMT"
+          "Expires": "Wed, 16 Dec 2026 08:27:39 GMT"
         }
       }
     ],
@@ -37127,6 +37127,11 @@
             "name": "Branch Key",
             "dataType": "string",
             "sourceColumn": "Branch Key"
+          },
+          {
+            "name": "Total Student Attendance",
+            "dataType": "int64",
+            "sourceColumn": "Total Student Attendance"
           }
         ],
         "partitions": [
@@ -52697,6 +52702,9 @@
               },
               {
                 "name": "Branch Key"
+              },
+              {
+                "name": "Total Student Attendance"
               }
             ]
           },
@@ -63384,6 +63392,9 @@
               },
               {
                 "name": "Branch Key"
+              },
+              {
+                "name": "Total Student Attendance"
               }
             ]
           },
@@ -70917,6 +70928,9 @@
               },
               {
                 "name": "Branch Key"
+              },
+              {
+                "name": "Total Student Attendance"
               }
             ]
           },
@@ -80462,6 +80476,9 @@
               },
               {
                 "name": "Branch Key"
+              },
+              {
+                "name": "Total Student Attendance"
               }
             ]
           },
@@ -81625,6 +81642,11 @@
           {
             "memberName": "minhthuy.nguyen@vus-etsc.edu.vn",
             "memberId": "minhthuy.nguyen@vus-etsc.edu.vn",
+            "identityProvider": "AzureAD"
+          },
+          {
+            "memberName": "nguyenngockhanh@vus-etsc.edu.vn",
+            "memberId": "nguyenngockhanh@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           }
         ],
