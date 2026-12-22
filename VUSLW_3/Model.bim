@@ -80984,11 +80984,6 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "huongle@vus-etsc.edu.vn",
-            "memberId": "huongle@vus-etsc.edu.vn",
-            "identityProvider": "AzureAD"
-          },
-          {
             "memberName": "nhu.nnq@vus-etsc.edu.vn",
             "memberId": "nhu.nnq@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
@@ -81674,8 +81669,8 @@
             "identityProvider": "AzureAD"
           },
           {
-            "memberName": "marketing@vus-ets.edu.vn",
-            "memberId": "marketing@vus-ets.edu.vn",
+            "memberName": "marketing@vus-etsc.edu.vn",
+            "memberId": "marketing@vus-etsc.edu.vn",
             "identityProvider": "AzureAD"
           }
         ],
