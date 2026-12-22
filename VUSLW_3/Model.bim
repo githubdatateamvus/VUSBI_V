@@ -20,7 +20,7 @@
           "AuthenticationKind": "OAuth2",
           "kind": "SQL",
           "path": "yvpqbupzx7kufapfd474wcexte-5bh5o7llmmnuta22i6u45pycty.datawarehouse.fabric.microsoft.com;VUSDWHPRO",
-          "Expires": "Wed, 16 Dec 2026 08:27:39 GMT"
+          "Expires": "Tue, 22 Dec 2026 08:58:44 GMT"
         }
       }
     ],
@@ -930,6 +930,11 @@
             "isDataTypeInferred": true,
             "expression": "AND(TODAY()<='List Class'[Date Of Close],TODAY()>='List Class'[Date Of Open])",
             "formatString": "\"TRUE\";\"TRUE\";\"FALSE\""
+          },
+          {
+            "name": "IsCorp",
+            "dataType": "int64",
+            "sourceColumn": "IsCorp"
           }
         ],
         "partitions": [
@@ -37132,6 +37137,11 @@
             "name": "Total Student Attendance",
             "dataType": "int64",
             "sourceColumn": "Total Student Attendance"
+          },
+          {
+            "name": "Core Class Key",
+            "dataType": "string",
+            "sourceColumn": "Core Class Key"
           }
         ],
         "partitions": [
@@ -40609,6 +40619,13 @@
         "fromColumn": "DateKey",
         "toTable": "Calendar",
         "toColumn": "Date Key"
+      },
+      {
+        "name": "e4943fe4-2024-4d44-9206-209bfc44ceb1",
+        "fromTable": "Italk Survey Overview",
+        "fromColumn": "Core Class Key",
+        "toTable": "List Class",
+        "toColumn": "List Class Key"
       }
     ],
     "perspectives": [
@@ -52705,6 +52722,9 @@
               },
               {
                 "name": "Total Student Attendance"
+              },
+              {
+                "name": "Core Class Key"
               }
             ]
           },
@@ -63395,6 +63415,9 @@
               },
               {
                 "name": "Total Student Attendance"
+              },
+              {
+                "name": "Core Class Key"
               }
             ]
           },
@@ -70931,6 +70954,9 @@
               },
               {
                 "name": "Total Student Attendance"
+              },
+              {
+                "name": "Core Class Key"
               }
             ]
           },
@@ -80479,6 +80505,9 @@
               },
               {
                 "name": "Total Student Attendance"
+              },
+              {
+                "name": "Core Class Key"
               }
             ]
           },
