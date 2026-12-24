@@ -16812,35 +16812,8 @@
           {
             "name": "# of Active Students News",
             "expression": [
-              " ",
-              "VAR FDate =",
-              "    MIN('Calendar'[First Day Of Week FIN])",
-              "VAR TDate =",
-              "    MAX('Calendar'[Last Day Of Week FIN])",
-              "VAR ResultELT =",
-              "    CALCULATE(",
-              "        DISTINCTCOUNT('ASA Sales Allocation'[Student Key]),",
-              "        FILTER(",
-              "            'Calendar',",
-              "            CONVERT('Calendar'[IS OFF], INTEGER) <> 1",
-              "&& 'Calendar'[Date] >= FDate",
-              "&& 'Calendar'[Date] <= TDate",
-              "        ),",
-              "        KEEPFILTERS('Course'[ELT Type] = \"ELT\")",
-              "    )",
-              "VAR ResultTPR =",
-              "    CALCULATE(",
-              "        DISTINCTCOUNT('ASA Sales Allocation'[Student Key]),",
-              "        FILTER(",
-              "            'Calendar',",
-              "            CONVERT('Calendar'[IS OFF], INTEGER) <> 1",
-              "&& 'Calendar'[Date] >= FDate",
-              "&& 'Calendar'[Date] <= TDate",
-              "        ),",
-              "        KEEPFILTERS('Course'[ELT Type] = \"TPR\")",
-              "    )",
-              "RETURN",
-              "    ResultELT + ResultTPR"
+              " [# of Student Attendance By Category]",
+              ""
             ],
             "formatString": "\"\"#,0;(\"\"#,0);\"\"#,0",
             "annotations": [
@@ -17286,6 +17259,63 @@
           {
             "name": "# of Need Revenue",
             "expression": "'ASA Target Manual'[# of Accrual Revenue Campus Target] - 'ASA Sales Allocation'[# of Allocated Amount]"
+          },
+          {
+            "name": "# of Student Sessions By Category",
+            "expression": [
+              "",
+              "VAR FDate =",
+              "    MIN('Calendar'[First Day Of Week FIN])",
+              "VAR TDate =",
+              "    MAX('Calendar'[Last Day Of Week FIN])",
+              "",
+              "VAR DateFilter =",
+              "    FILTER(",
+              "        'Calendar',",
+              "        CONVERT('Calendar'[IS OFF], INTEGER) <> 1",
+              "            && 'Calendar'[Date] >= FDate",
+              "            && 'Calendar'[Date] <= TDate",
+              "    )",
+              "",
+              "VAR ResultELT =",
+              "    CALCULATE(",
+              "        COUNTROWS('ASA Sales Allocation'),",
+              "        DateFilter,",
+              "        KEEPFILTERS('Course'[ELT Type] = \"ELT\")",
+              "    )",
+              "",
+              "VAR ResultTPR =",
+              "    CALCULATE(",
+              "        COUNTROWS('ASA Sales Allocation'),",
+              "        DateFilter,",
+              "        KEEPFILTERS('Course'[ELT Type] = \"TPR\")",
+              "    )",
+              "",
+              "VAR ResultECA =",
+              "    CALCULATE(",
+              "        COUNTROWS('ASA Sales Allocation'),",
+              "        DateFilter,",
+              "        KEEPFILTERS('Course'[ELT Type] = \"ECA\"),",
+              "        KEEPFILTERS('Course'[Course Type Code] = \"EVENT\")",
+              "    )",
+              "",
+              "RETURN",
+              "    ResultELT + ResultTPR + ResultECA",
+              ""
+            ]
+          },
+          {
+            "name": "Avg Sessions Per Student By Category",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    [# of Student Sessions By Category],",
+              "    [# of Student Attendance By Category],",
+              "    0",
+              ")",
+              "",
+              ""
+            ]
           }
         ]
       },
@@ -47897,6 +47927,12 @@
               },
               {
                 "name": "% Revenue vs target"
+              },
+              {
+                "name": "# of Student Sessions By Category"
+              },
+              {
+                "name": "Avg Sessions Per Student By Category"
               }
             ]
           },
@@ -58297,6 +58333,12 @@
               },
               {
                 "name": "% Revenue vs target"
+              },
+              {
+                "name": "# of Student Sessions By Category"
+              },
+              {
+                "name": "Avg Sessions Per Student By Category"
               }
             ]
           },
@@ -69626,6 +69668,12 @@
               },
               {
                 "name": "% Revenue vs target"
+              },
+              {
+                "name": "# of Student Sessions By Category"
+              },
+              {
+                "name": "Avg Sessions Per Student By Category"
               }
             ]
           },
@@ -77678,6 +77726,12 @@
               },
               {
                 "name": "% Revenue vs target"
+              },
+              {
+                "name": "# of Student Sessions By Category"
+              },
+              {
+                "name": "Avg Sessions Per Student By Category"
               }
             ]
           },
